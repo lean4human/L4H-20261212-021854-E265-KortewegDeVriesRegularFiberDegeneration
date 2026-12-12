@@ -24,6 +24,30 @@
           "value": "以动量值为底空间的同胚确定了正则水平集如何接到临界水平集，涵盖整个相空间及分离坐标非实的构型区域。"
         }
       },
+      "review": {
+        "boundary_cases": "The full-family chart accounts for zero-discriminant points over the neighborhood. The zero product level has two planes meeting at the origin, and each nonzero level is a punctured complex plane with an equal-modulus circle.",
+        "correspondence": {
+          "conclusion": "The proposed answer uses fiber-preserving homeomorphisms to the complex product family over a shared open disk, with the specified point at zero and all other points over the neighborhood regular.",
+          "correspondence": "Both momentum coordinates use the source signs. Failure of derivative surjectivity agrees with real rank below two. The chart domains have the specified subspace topologies, and the commuting identity identifies the momentum fibers with the corresponding product fibers.",
+          "definitions": "Pages twenty-seven through thirty give the real coordinates, companion matrix, kinetic terms, signed potentials and separation polynomial. The Horner remainder modulo the characteristic polynomial agrees with the matrix prescription.",
+          "hypotheses": "The frozen statement ranges over real monic quintics, with a strict negative discriminant and a nonsurjective real derivative selecting the reference point. This range includes the five-real-root case from the real calculation.",
+          "reviewer": "site-review-fymUcdhTl0zU33ct-J_ERAE36boK93XvL5hvTaddEJY",
+          "scope": "The authors posed the family question in the second sentence. The whole-fiber and restricted charts and the uniqueness condition specify the proposed answer in the frozen formulation. The first sentence has its own registration.",
+          "source_statement": "The second sentence of Problem Twelve on page thirty asks how nearby regular fibers degenerate as their momentum values approach the critical value of a point from Problem Eleven. The preceding complex-case setup specifies the nonreal separation region."
+        },
+        "dependencies": "The source inputs are the momentum definitions on pages twenty-seven and twenty-eight and the complex setup on page thirty. The node family uses the same polynomial momentum map throughout.",
+        "domains": "The phase space is the real cotangent bundle of the real plane, with values in the real plane. Both inverse-image domains and the complex product model carry subspace topologies.",
+        "evidence": {
+          "audit_sha256": "18eea6f317c5b464a3c1bd10781ece2735f3dd102160ddfa918cdb43c52ae856",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4f05d3772472fc7a585ec5204160f9571e6af5e10d83d6cfcd1417154ae789ab"
+        },
+        "nonvacuity": "The spectral variable multiplied by the square of the sum of one and the square of that variable gives a critical point at zero w, unit z and zero momenta. The potential is divisible by the square of the characteristic polynomial at that configuration, so the remainder and its first derivative vanish there. The kinetic terms have zero differential at zero momenta.",
+        "preparer": "site-publication-cab74ff8b83b456a4b51a5dc40b89a6c7b59d239",
+        "reviewer": "site-review-fymUcdhTl0zU33ct-J_ERAE36boK93XvL5hvTaddEJY",
+        "source_sha256": "077965409d52aeb9e06481c38660d7271a5e6055d758a7a2b2bc94e2a2eb447a",
+        "target_digest": "77961804f669a6de3b068fbfdca7046a7e110ce00a7dd33144e0f745a15c1fa5"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "cab74ff8b83b456a4b51a5dc40b89a6c7b59d239",
         "sha256": "077965409d52aeb9e06481c38660d7271a5e6055d758a7a2b2bc94e2a2eb447a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "77961804f669a6de3b068fbfdca7046a7e110ce00a7dd33144e0f745a15c1fa5"
     }
   }
