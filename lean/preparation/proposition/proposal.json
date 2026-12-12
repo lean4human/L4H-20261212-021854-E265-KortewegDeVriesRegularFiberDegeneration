@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use real coordinates $p=(w,z,p_w,p_z)$ on $X=T^*\\mathbb R^2$, and put $U=\\{p\\in X:w^2-4z<0\\}$. In the Korteweg–de Vries reduction, take $m(\\lambda)=1$ and let $c\\in\\mathbb R[\\lambda]$ be monic of degree five. Set\n$$\nM=\\begin{pmatrix}-w&1\\\\-z&0\\end{pmatrix},\\qquad\nQ_{w,z}(\\lambda)=\\lambda^2+w\\lambda+z.\n$$\nThe functions $g_1,g_2$ are given by $c(M)=g_1 M+g_2 I$, or equivalently by the remainder $c\\bmod Q_{w,z}=g_1\\lambda+g_2$. Define $\\Phi=(h,f)\\colon X\\to\\mathbb R^2$ by\n$$\n\\begin{aligned}\nh&=\\tfrac12(2p_wp_z+wp_z^2)+g_1,\\\\\nf&=\\tfrac12(-p_w^2-2wp_wp_z+(z-w^2)p_z^2)-g_2.\n\\end{aligned}\n$$",
+      "id": "phase-and-momentum",
+      "lean_fragment": "  let phaseSpace := ℝ × ℝ × ℝ × ℝ\n  let levelSpace := ℝ × ℝ\n  let remainderStep : ℝ → ℝ → (ℝ × ℝ) → ℝ → (ℝ × ℝ) :=\n    fun w z r a => (a - z * r.2, r.1 - w * r.2)\n  let momentum : (Fin 5 → ℝ) → phaseSpace → levelSpace :=\n    fun a p =>\n      let w := p.1\n      let z := p.2.1\n      let pw := p.2.2.1\n      let pz := p.2.2.2\n      let r := [a 4, a 3, a 2, a 1, a 0].foldl (remainderStep w z) (1, 0)\n      ((2 * pw * pz + w * pz ^ 2) / 2 + r.2,\n        (-(pw ^ 2) - 2 * w * pw * pz + (z - w ^ 2) * pz ^ 2) / 2 - r.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The critical points referred to in the preceding problem are the points $p\\in U$ with $\\operatorname{rank}_{\\mathbb R}d\\Phi_p<2$. At a value $(E,J)$ the separation polynomial is $P_{E,J}(\\lambda)=\\lambda E-J-c(\\lambda)$.\n\nThe paper assumes five distinct real roots of $c$ in the real-case calculation and leaves the use of that hypothesis in the complex case implicit. The quantifier over real monic quintics includes that case.",
+      "id": "critical-points",
+      "lean_fragment": "  let complexRegion : Set phaseSpace :=\n    {p | p.1 ^ 2 - 4 * p.2.1 < 0}\n  let productMap : ℂ × ℂ → ℂ := fun q => q.1 * q.2\n  ∀ (a : Fin 5 → ℝ) (p : phaseSpace),\n    p ∈ complexRegion →\n    ¬ Function.Surjective (fderiv ℝ (momentum a) p) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Establish the following family model. There is an open neighborhood $V$ of $\\Phi(p)$ and a homeomorphism $\\beta\\colon V\\to D$ to an open disk $D\\subset\\mathbb C$ centered at zero, with $\\beta(\\Phi(p))=0$. The only critical point in $\\Phi^{-1}(V)$ is $p$. For each of the two domains $\\Phi^{-1}(V)$ and $\\Phi^{-1}(V)\\cap U$, construct a homeomorphism $H$ to",
+      "id": "base-neighborhood",
+      "lean_fragment": "    ∃ (V : Set levelSpace) (hpV : momentum a p ∈ V) (ε : ℝ),\n      IsOpen V ∧ 0 < ε ∧\n      let disk := Metric.ball (0 : ℂ) ε\n      let model : Set (ℂ × ℂ) := {q | productMap q ∈ disk}\n      ∃ baseChart : Homeomorph ↥V ↥disk,\n        (baseChart ⟨momentum a p, hpV⟩ : ℂ) = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Establish the following family model. There is an open neighborhood $V$ of $\\Phi(p)$ and a homeomorphism $\\beta\\colon V\\to D$ to an open disk $D\\subset\\mathbb C$ centered at zero, with $\\beta(\\Phi(p))=0$. The only critical point in $\\Phi^{-1}(V)$ is $p$. For each of the two domains $\\Phi^{-1}(V)$ and $\\Phi^{-1}(V)\\cap U$, construct a homeomorphism $H$ to",
+      "id": "unique-critical-point",
+      "lean_fragment": "        (∀ x : phaseSpace, momentum a x ∈ V →\n          (Function.Surjective (fderiv ℝ (momentum a) x) ↔ x ≠ p)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Establish the following family model. There is an open neighborhood $V$ of $\\Phi(p)$ and a homeomorphism $\\beta\\colon V\\to D$ to an open disk $D\\subset\\mathbb C$ centered at zero, with $\\beta(\\Phi(p))=0$. The only critical point in $\\Phi^{-1}(V)$ is $p$. For each of the two domains $\\Phi^{-1}(V)$ and $\\Phi^{-1}(V)\\cap U$, construct a homeomorphism $H$ to\n$$\nY_D=\\{(u,v)\\in\\mathbb C^2:uv\\in D\\}.\n$$",
+      "id": "two-family-charts",
+      "lean_fragment": "        ∀ (region : Set phaseSpace), (region = Set.univ ∨ region = complexRegion) →\n          ∃ chart : Homeomorph ↥{x : phaseSpace | momentum a x ∈ V ∧ x ∈ region} ↥model,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Require $H(p)=(0,0)$ and $\\mu\\circ H=\\beta\\circ\\Phi$ on that domain, where $\\mu(u,v)=uv$. For each $s\\in D\\setminus\\{0\\}$ the model fiber $uv=s$ is an open cylinder. Its circle $|u|=|v|=\\sqrt{|s|}$ shrinks to the node as $s\\to0$. The central fiber consists of two planes meeting at the node.",
+      "id": "fiber-compatibility-and-limit",
+      "lean_fragment": "            (∀ hpRegion : p ∈ region,\n              (chart ⟨p, hpV, hpRegion⟩ : ℂ × ℂ) = (0, 0)) ∧\n            ∀ x : {x : phaseSpace // momentum a x ∈ V ∧ x ∈ region},\n              productMap (chart x : ℂ × ℂ) =\n                (baseChart ⟨momentum a x.1, x.2.1⟩ : ℂ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cab74ff8b83b456a4b51a5dc40b89a6c7b59d239",
+  "reading": {
+    "en": {
+      "contribution": "The frozen formulation proposes complex multiplication as a model over an open disk of momentum values. It asks for a homeomorphism of the whole nearby family and another of its part over the nonreal separation region, both over the same base homeomorphism. This describes how a circle in each nearby open cylinder collapses to the point where two planes meet.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev posed the degeneration question in the second sentence of Problem Twelve on page thirty of their November 2026 preprint. The complex multiplication model is the concrete answer proposed in the frozen formulation.",
+      "motivation": "Bolsinov, Konyaev and Matveev ask how nearby regular fibers of the Korteweg–de Vries momentum map degenerate as momentum values approach the value of a critical point with nonreal separation coordinates.",
+      "statement": "For every critical point $p\\in U$, determine how nearby regular fibers degenerate as their values approach $\\Phi(p)$. Describe the whole nearby fibers in $X$ and their intersections with $U$, using their subspace topologies.\n\nEstablish the following family model. There is an open neighborhood $V$ of $\\Phi(p)$ and a homeomorphism $\\beta\\colon V\\to D$ to an open disk $D\\subset\\mathbb C$ centered at zero, with $\\beta(\\Phi(p))=0$. The only critical point in $\\Phi^{-1}(V)$ is $p$. For each of the two domains $\\Phi^{-1}(V)$ and $\\Phi^{-1}(V)\\cap U$, construct a homeomorphism $H$ to\n$$\nY_D=\\{(u,v)\\in\\mathbb C^2:uv\\in D\\}.\n$$\nRequire $H(p)=(0,0)$ and $\\mu\\circ H=\\beta\\circ\\Phi$ on that domain, where $\\mu(u,v)=uv$. For each $s\\in D\\setminus\\{0\\}$ the model fiber $uv=s$ is an open cylinder. Its circle $|u|=|v|=\\sqrt{|s|}$ shrinks to the node as $s\\to0$. The central fiber consists of two planes meeting at the node.",
+      "title": "Degeneration of regular fibers in the complex region of the Korteweg–de Vries reduction"
+    },
+    "zh": {
+      "contribution": "冻结表述提出以复数乘法刻画开圆盘上方的纤维族，分别要求完整纤维族和复分离区内的部分在同一个底空间同胚下与该模型同胚。该模型描述了邻近开圆柱中的圆周如何收缩到两张平面的交点。",
+      "credit": "阿列克谢·博尔西诺夫、安德烈·科尼亚耶夫和弗拉基米尔·马特维耶夫在二〇二六年十一月预印本第三十页第十二题第二句提出退化问题。复数乘法模型是冻结表述提出的具体待证答案。",
+      "motivation": "博尔西诺夫、科尼亚耶夫和马特维耶夫询问，在科特韦格–德弗里斯约化中，动量值趋近复分离区内临界点的动量值时，邻近正则纤维如何退化。",
+      "statement": "对每个临界点 $p\\in U$，确定邻近正则纤维在其动量值趋近 $\\Phi(p)$ 时如何退化。描述 $X$ 中的邻近完整纤维及其与 $U$ 的交集，均取子空间拓扑。\n\n证明如下纤维族模型。存在 $\\Phi(p)$ 的开邻域 $V$ 和同胚 $\\beta\\colon V\\to D$，其中 $D\\subset\\mathbb C$ 是以零为中心的开圆盘，且 $\\beta(\\Phi(p))=0$。$\\Phi^{-1}(V)$ 中唯一的临界点为 $p$。分别从 $\\Phi^{-1}(V)$ 和 $\\Phi^{-1}(V)\\cap U$ 构造到下列空间的同胚 $H$。\n$$\nY_D=\\{(u,v)\\in\\mathbb C^2:uv\\in D\\}.\n$$\n要求 $H(p)=(0,0)$，并在相应定义域上满足 $\\mu\\circ H=\\beta\\circ\\Phi$，其中 $\\mu(u,v)=uv$。对每个 $s\\in D\\setminus\\{0\\}$，模型纤维 $uv=s$ 是开圆柱。当 $s\\to0$ 时，其上的圆周 $|u|=|v|=\\sqrt{|s|}$ 收缩到节点。中央纤维由相交于节点的两张平面组成。",
+      "title": "科特韦格–德弗里斯约化复区的正则纤维退化"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-021854-E265-KortewegDeVriesRegularFiberDegeneration",
+  "review_scope": {
+    "boundary_cases": "The full-family chart accounts for zero-discriminant points over the neighborhood. The zero product level has two planes meeting at the origin, and each nonzero level is a punctured complex plane with an equal-modulus circle.",
+    "correspondence": {
+      "conclusion": "The proposed answer uses fiber-preserving homeomorphisms to the complex product family over a shared open disk, with the specified point at zero and all other points over the neighborhood regular.",
+      "correspondence": "Both momentum coordinates use the source signs. Failure of derivative surjectivity agrees with real rank below two. The chart domains have the specified subspace topologies, and the commuting identity identifies the momentum fibers with the corresponding product fibers.",
+      "definitions": "Pages twenty-seven through thirty give the real coordinates, companion matrix, kinetic terms, signed potentials and separation polynomial. The Horner remainder modulo the characteristic polynomial agrees with the matrix prescription.",
+      "hypotheses": "The frozen statement ranges over real monic quintics, with a strict negative discriminant and a nonsurjective real derivative selecting the reference point. This range includes the five-real-root case from the real calculation.",
+      "reviewer": "site-review-fymUcdhTl0zU33ct-J_ERAE36boK93XvL5hvTaddEJY",
+      "scope": "The authors posed the family question in the second sentence. The whole-fiber and restricted charts and the uniqueness condition specify the proposed answer in the frozen formulation. The first sentence has its own registration.",
+      "source_statement": "The second sentence of Problem Twelve on page thirty asks how nearby regular fibers degenerate as their momentum values approach the critical value of a point from Problem Eleven. The preceding complex-case setup specifies the nonreal separation region."
+    },
+    "dependencies": "The source inputs are the momentum definitions on pages twenty-seven and twenty-eight and the complex setup on page thirty. The node family uses the same polynomial momentum map throughout.",
+    "domains": "The phase space is the real cotangent bundle of the real plane, with values in the real plane. Both inverse-image domains and the complex product model carry subspace topologies.",
+    "nonvacuity": "The spectral variable multiplied by the square of the sum of one and the square of that variable gives a critical point at zero w, unit z and zero momenta. The potential is divisible by the square of the characteristic polynomial at that configuration, so the remainder and its first derivative vanish there. The kinetic terms have zero differential at zero momenta.",
+    "preparer": "site-publication-cab74ff8b83b456a4b51a5dc40b89a6c7b59d239",
+    "reviewer": "site-review-fymUcdhTl0zU33ct-J_ERAE36boK93XvL5hvTaddEJY",
+    "source_sha256": "077965409d52aeb9e06481c38660d7271a5e6055d758a7a2b2bc94e2a2eb447a",
+    "target_digest": "77961804f669a6de3b068fbfdca7046a7e110ce00a7dd33144e0f745a15c1fa5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section Four, subsection Two, complex case of the Korteweg–de Vries reduction, second sentence of Problem Twelve, page thirty",
+    "path": "README.md",
+    "prior_credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev, and Vladimir S. Matveev posed the question about the degeneration of nearby regular fibers in the second sentence of Problem Twelve.",
+    "revision": "cab74ff8b83b456a4b51a5dc40b89a6c7b59d239",
+    "sha256": "077965409d52aeb9e06481c38660d7271a5e6055d758a7a2b2bc94e2a2eb447a"
+  },
+  "source_digest": "077965409d52aeb9e06481c38660d7271a5e6055d758a7a2b2bc94e2a2eb447a",
+  "sources": {
+    "README.md": {
+      "sha256": "077965409d52aeb9e06481c38660d7271a5e6055d758a7a2b2bc94e2a2eb447a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let phaseSpace := ℝ × ℝ × ℝ × ℝ\n  let levelSpace := ℝ × ℝ\n  let remainderStep : ℝ → ℝ → (ℝ × ℝ) → ℝ → (ℝ × ℝ) :=\n    fun w z r a => (a - z * r.2, r.1 - w * r.2)\n  let momentum : (Fin 5 → ℝ) → phaseSpace → levelSpace :=\n    fun a p =>\n      let w := p.1\n      let z := p.2.1\n      let pw := p.2.2.1\n      let pz := p.2.2.2\n      let r := [a 4, a 3, a 2, a 1, a 0].foldl (remainderStep w z) (1, 0)\n      ((2 * pw * pz + w * pz ^ 2) / 2 + r.2,\n        (-(pw ^ 2) - 2 * w * pw * pz + (z - w ^ 2) * pz ^ 2) / 2 - r.1)\n  let complexRegion : Set phaseSpace :=\n    {p | p.1 ^ 2 - 4 * p.2.1 < 0}\n  let productMap : ℂ × ℂ → ℂ := fun q => q.1 * q.2\n  ∀ (a : Fin 5 → ℝ) (p : phaseSpace),\n    p ∈ complexRegion →\n    ¬ Function.Surjective (fderiv ℝ (momentum a) p) →\n    ∃ (V : Set levelSpace) (hpV : momentum a p ∈ V) (ε : ℝ),\n      IsOpen V ∧ 0 < ε ∧\n      let disk := Metric.ball (0 : ℂ) ε\n      let model : Set (ℂ × ℂ) := {q | productMap q ∈ disk}\n      ∃ baseChart : Homeomorph ↥V ↥disk,\n        (baseChart ⟨momentum a p, hpV⟩ : ℂ) = 0 ∧\n        (∀ x : phaseSpace, momentum a x ∈ V →\n          (Function.Surjective (fderiv ℝ (momentum a) x) ↔ x ≠ p)) ∧\n        ∀ (region : Set phaseSpace), (region = Set.univ ∨ region = complexRegion) →\n          ∃ chart : Homeomorph ↥{x : phaseSpace | momentum a x ∈ V ∧ x ∈ region} ↥model,\n            (∀ hpRegion : p ∈ region,\n              (chart ⟨p, hpV, hpRegion⟩ : ℂ × ℂ) = (0, 0)) ∧\n            ∀ x : {x : phaseSpace // momentum a x ∈ V ∧ x ∈ region},\n              productMap (chart x : ℂ × ℂ) =\n                (baseChart ⟨momentum a x.1, x.2.1⟩ : ℂ)\n",
+    "state": "preparing",
+    "target_digest": "77961804f669a6de3b068fbfdca7046a7e110ce00a7dd33144e0f745a15c1fa5"
+  },
+  "target_id": "proposition"
+}

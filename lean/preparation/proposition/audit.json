@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quadratic modulus is monic for all real configurations, including when it has a repeated or nonreal root.",
+      "clause": "phase-and-momentum",
+      "conclusion": "The Horner fold gives the linear and constant remainder coefficients and inserts them with the source signs in the momentum.",
+      "definitions": "The real cotangent coordinates supply four real components, and the two real momentum coordinates are ordered as the Hamiltonian and its first integral.",
+      "dependencies": "The companion matrix satisfies its characteristic polynomial. Reducing by it identifies matrix substitution with the Horner calculation.",
+      "hypotheses": "The denominator polynomial is constant one, as specified for this reduction on page twenty-eight.",
+      "nonvacuity": "All real monic quintics are represented by the five input coefficients, including the real-case choice of five distinct roots.",
+      "quantifiers": "The five real coefficients range independently and the leading coefficient of the potential is one.",
+      "scope_and_credit": "Pages twenty-seven and twenty-eight supply the Hamiltonian, signed first integral and potential prescription for this reduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-discriminant boundary is excluded from the premise. The full inverse image later includes any such point whose value lies in the neighborhood.",
+      "clause": "critical-points",
+      "conclusion": "These conditions select the critical points referred to by Problem Eleven and index the degeneration at their respective momentum values.",
+      "definitions": "The strict negative discriminant specifies the complex region and the differential is taken over the real scalar field.",
+      "dependencies": "Problem Eleven gives the separation polynomial with the first momentum value multiplying the spectral variable and with the second momentum value and potential subtracted.",
+      "hypotheses": "The base has real dimension two, so rank below two is equivalent to failure of surjectivity of the derivative.",
+      "nonvacuity": "The potential equal to the spectral variable multiplied by the square of the sum of one and the square of that variable has a critical point at zero w, unit z and zero momenta.",
+      "quantifiers": "For each potential and phase point, the family assertion is conditional on that point lying in the complex region and being critical.",
+      "scope_and_credit": "The paper assumes five distinct real roots in its real-case computation and leaves their use in the complex paragraph implicit. The frozen formulation ranges over general real monic quintics.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive radius puts zero in the disk and permits off-center values arbitrarily close to zero.",
+      "clause": "base-neighborhood",
+      "conclusion": "The homeomorphism goes from the actual momentum neighborhood to the disk and sends the critical value to zero.",
+      "definitions": "The model disk is the complex metric ball centered at zero with the chosen positive radius.",
+      "dependencies": "The product-model domain uses the same disk as the codomain of the base chart, with complex multiplication as its projection.",
+      "hypotheses": "The base neighborhood is open in the real level plane and contains the given critical value.",
+      "nonvacuity": "Membership of the critical value ensures the chosen open neighborhood is nonempty.",
+      "quantifiers": "The open neighborhood, positive radius and base homeomorphism are chosen for each specified critical point and potential.",
+      "scope_and_credit": "The disk and the base chart belong to the proposed answer to the question of how regular levels degenerate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The claim covers the central level and ranges over points whose separation discriminant is zero or positive as well.",
+      "clause": "unique-critical-point",
+      "conclusion": "Surjectivity holds precisely at the points different from the marked point, giving both directions of the uniqueness condition.",
+      "definitions": "Regularity is surjectivity of the real derivative of the two-component momentum map.",
+      "dependencies": "The real derivative, phase space and open neighborhood are the same as in the base and family statements.",
+      "hypotheses": "The assertion uses membership of the momentum value in the neighborhood, over the entire phase space.",
+      "nonvacuity": "The specified point is critical and its value lies in the neighborhood, so the assertion has an actual exceptional point.",
+      "quantifiers": "Every phase point whose momentum lies in the open neighborhood is included in the regularity assertion.",
+      "scope_and_credit": "Uniqueness is a requirement of the proposed model of the neighboring family in the frozen formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full domain includes boundary points over the neighborhood. The restricted domain requires strictly negative discriminant.",
+      "clause": "two-family-charts",
+      "conclusion": "Each homeomorphism has as its codomain the full space of complex pairs whose product lies in the disk.",
+      "definitions": "The domain is a subtype of points with momentum in the neighborhood and membership in the selected region.",
+      "dependencies": "The base neighborhood and disk are quantified before the region and are shared by the two family charts.",
+      "hypotheses": "The region choices are exactly the universal set and the strict negative-discriminant set.",
+      "nonvacuity": "Both source domains contain the specified point, and the model contains the origin in its central fiber.",
+      "quantifiers": "Each of the two regions admits a family chart over the already chosen base chart.",
+      "scope_and_credit": "The whole and restricted charts are the frozen interpretation of the original question about the degeneration of nearby regular fibers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the model fiber consists of the two coordinate planes. For nonzero product, the first nonzero coordinate parametrizes an open cylinder.",
+      "clause": "fiber-compatibility-and-limit",
+      "conclusion": "The commuting identity identifies each actual fiber with the associated product level and maps the marked point to the node.",
+      "definitions": "The product map multiplies the two complex coordinates and the base chart takes the critical value to zero.",
+      "dependencies": "The cylinder, the collapse transported by inverse continuity, and the central planes follow from the Lean family model and complex multiplication.",
+      "hypotheses": "The critical point belongs to each domain by the initial premise and the allowed choices of region.",
+      "nonvacuity": "Every value in the disk has a nonempty product fiber. The two moduli on the equal-modulus circle tend to zero as the product tends to zero.",
+      "quantifiers": "Each chart is pointed at the chosen critical phase point and the commuting identity holds at every point of its domain.",
+      "scope_and_credit": "The second sentence concerns variation across values. Its specialization to the critical value overlaps the first sentence, which has a separate registration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4f05d3772472fc7a585ec5204160f9571e6af5e10d83d6cfcd1417154ae789ab",
+  "repository": "lean4human/L4H-20261212-021854-E265-KortewegDeVriesRegularFiberDegeneration",
+  "reviewer_operation": "site-review-fymUcdhTl0zU33ct-J_ERAE36boK93XvL5hvTaddEJY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second sentence of Problem Twelve is a separate question about the family of nearby regular levels. The first sentence asks for the topology of the single critical fiber and has its own registration. The authors fixed the polynomial reduction and identified the relevant critical points by reference to Problem Eleven. The frozen formulation gives a specific proposed answer in terms of complex multiplication for general real monic quintics. It covers the full and restricted families over a shared base, including the critical level and regularity everywhere in the neighborhood away from the marked point. The open cylinders and shrinking circles follow from the stated product model. Page twenty-eight assumes five distinct real roots in the real calculation and page thirty leaves carryover of the assumption implicit.",
+  "source_digest": "077965409d52aeb9e06481c38660d7271a5e6055d758a7a2b2bc94e2a2eb447a",
+  "target_id": "proposition"
+}
