@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-021854-E265-KortewegDeVriesRegularFiberDegeneration",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every critical point $p\\in U$, determine how nearby regular fibers degenerate as their values approach $\\Phi(p)$. Describe the whole nearby fibers in $X$ and their intersections with $U$, using their subspace topologies.\n\nEstablish the following family model. There is an open neighborhood $V$ of $\\Phi(p)$ and a homeomorphism $\\beta\\colon V\\to D$ to an open disk $D\\subset\\mathbb C$ centered at zero, with $\\beta(\\Phi(p))=0$. The only critical point in $\\Phi^{-1}(V)$ is $p$. For each of the two domains $\\Phi^{-1}(V)$ and $\\Phi^{-1}(V)\\cap U$, construct a homeomorphism $H$ to\n$$\nY_D=\\{(u,v)\\in\\mathbb C^2:uv\\in D\\}.\n$$\nRequire $H(p)=(0,0)$ and $\\mu\\circ H=\\beta\\circ\\Phi$ on that domain, where $\\mu(u,v)=uv$. For each $s\\in D\\setminus\\{0\\}$ the model fiber $uv=s$ is an open cylinder. Its circle $|u|=|v|=\\sqrt{|s|}$ shrinks to the node as $s\\to0$. The central fiber consists of two planes meeting at the node.",
+          "title": "Degeneration of regular fibers in the complex region of the Korteweg–de Vries reduction",
+          "value": "A homeomorphism over the momentum values determines how the regular levels attach to the critical level, both on the whole phase space and over the configuration region with nonreal separation coordinates."
+        },
+        "zh": {
+          "statement": "对每个临界点 $p\\in U$，确定邻近正则纤维在其动量值趋近 $\\Phi(p)$ 时如何退化。描述 $X$ 中的邻近完整纤维及其与 $U$ 的交集，均取子空间拓扑。\n\n证明如下纤维族模型。存在 $\\Phi(p)$ 的开邻域 $V$ 和同胚 $\\beta\\colon V\\to D$，其中 $D\\subset\\mathbb C$ 是以零为中心的开圆盘，且 $\\beta(\\Phi(p))=0$。$\\Phi^{-1}(V)$ 中唯一的临界点为 $p$。分别从 $\\Phi^{-1}(V)$ 和 $\\Phi^{-1}(V)\\cap U$ 构造到下列空间的同胚 $H$。\n$$\nY_D=\\{(u,v)\\in\\mathbb C^2:uv\\in D\\}.\n$$\n要求 $H(p)=(0,0)$，并在相应定义域上满足 $\\mu\\circ H=\\beta\\circ\\Phi$，其中 $\\mu(u,v)=uv$。对每个 $s\\in D\\setminus\\{0\\}$，模型纤维 $uv=s$ 是开圆柱。当 $s\\to0$ 时，其上的圆周 $|u|=|v|=\\sqrt{|s|}$ 收缩到节点。中央纤维由相交于节点的两张平面组成。",
+          "title": "科特韦格–德弗里斯约化复区的正则纤维退化",
+          "value": "以动量值为底空间的同胚确定了正则水平集如何接到临界水平集，涵盖整个相空间及分离坐标非实的构型区域。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexey V. Bolsinov",
+          "Andrey Yu. Konyaev",
+          "Vladimir S. Matveev"
+        ],
+        "locator": "Section Four, subsection Two, complex case of the Korteweg–de Vries reduction, second sentence of Problem Twelve, page thirty",
+        "path": "README.md",
+        "prior_credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev, and Vladimir S. Matveev posed the question about the degeneration of nearby regular fibers in the second sentence of Problem Twelve.",
+        "revision": "cab74ff8b83b456a4b51a5dc40b89a6c7b59d239",
+        "sha256": "077965409d52aeb9e06481c38660d7271a5e6055d758a7a2b2bc94e2a2eb447a"
+      },
+      "state": "preparing",
+      "target_digest": "77961804f669a6de3b068fbfdca7046a7e110ce00a7dd33144e0f745a15c1fa5"
+    }
+  }
 }
